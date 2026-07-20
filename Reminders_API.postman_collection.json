@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "Reminders API",
+    "_postman_id": "b1e6f3a0-0000-4000-8000-remindersapi01",
+    "description": "Postman collection for the TrendConnect Reminders API.\n\nBase URL is driven by the `baseUrl` collection variable (default `http://localhost:3000`).\n\nStart the API with `npm run api` before sending requests. The store holds 25 seeded reminders on startup and resets when the server restarts.\n\nEndpoints covered:\n- GET /health\n- GET /reminders (with pagination, filtering, sorting)\n- GET /reminders/{id}\n- POST /reminders\n- POST /reminders/{id}/complete",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Readiness check. Returns 200 with { \"status\": \"ok\" }."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reminders",
+      "item": [
+        {
+          "name": "GET /reminders (default)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reminders",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders"]
+            },
+            "description": "Returns a paginated list with default page=1 and pageSize=10."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /reminders (paginated, filtered, sorted)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reminders?page=1&pageSize=10&status=Open&sort=dueDate&order=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders"],
+              "query": [
+                { "key": "page", "value": "1", "description": "1-based page number. Default 1." },
+                { "key": "pageSize", "value": "10", "description": "Items per page. Default 10." },
+                { "key": "status", "value": "Open", "description": "Optional filter. Exact match on Open or Done." },
+                { "key": "sort", "value": "dueDate", "description": "Sort field: dueDate or createdAt. Default createdAt." },
+                { "key": "order", "value": "asc", "description": "Sort direction: asc or desc. Default asc." }
+              ]
+            },
+            "description": "Full example exercising pagination, status filtering, and sorting query parameters."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /reminders/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reminders/{{reminderId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders", "{{reminderId}}"]
+            },
+            "description": "Returns 200 with the reminder, or 404 with { \"error\": \"...\" } if no reminder has that id.\n\nUses the `reminderId` collection variable (default r-001)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /reminders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Capture the created reminder id so follow-up requests can reuse it.",
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  if (body && body.id) {",
+                  "    pm.collectionVariables.set('reminderId', body.id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"Ada Lovelace\",\n  \"title\": \"Follow-up call\",\n  \"notes\": \"optional\",\n  \"dueDate\": \"2026-02-01T12:00:00.000Z\",\n  \"status\": \"Open\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reminders",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders"]
+            },
+            "description": "Creates a reminder.\n\nRequired: patientName, title, dueDate. title and patientName must be non-empty. dueDate must be a valid date. status, if provided, must be Open or Done.\n\nResponses:\n- 201 with the created reminder (including new id and createdAt).\n- 400 with { \"errors\": [ ... ] } if validation fails.\n\nThe test script saves the returned id into the `reminderId` variable."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /reminders (validation error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"\",\n  \"title\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reminders",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders"]
+            },
+            "description": "Example of an invalid create request (missing/empty required fields). Expected 400 with { \"errors\": [ ... ] }."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /reminders/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reminders/{{reminderId}}/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["reminders", "{{reminderId}}", "complete"]
+            },
+            "description": "Marks a reminder as Done.\n\nResponses:\n- 200 with the updated reminder.\n- 404 if no reminder has that id.\n\nUses the `reminderId` collection variable."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "reminderId",
+      "value": "r-001",
+      "type": "string"
+    }
+  ]
+}

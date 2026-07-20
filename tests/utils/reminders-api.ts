@@ -16,13 +16,15 @@ export interface ReminderInput {
 }
 
 export class RemindersApi {
-  constructor(private readonly request: APIRequestContext) {}
+  constructor(private readonly request: APIRequestContext) { }
 
   list(query: Record<string, string | number> = {}) {
-    const params = new URLSearchParams(
-      Object.entries(query).map(([k, v]) => [k, String(v)]),
-    ).toString();
+    const cleanQuery = Object.fromEntries(
+      Object.entries(query).map(([k, v]) => [k, String(v)])
+    );
+    const params = new URLSearchParams(cleanQuery).toString();
     const suffix = params ? `?${params}` : '';
+
     return this.request.get(`/reminders${suffix}`);
   }
 
@@ -36,5 +38,9 @@ export class RemindersApi {
 
   complete(id: string) {
     return this.request.post(`/reminders/${id}/complete`);
+  }
+
+  health() {
+    return this.request.get('/health');
   }
 }

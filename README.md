@@ -71,8 +71,33 @@ API_REFERENCE.md             the API contract
 Please update this README (or add a `NOTES.md`) with:
 
 - **Bugs you found** — a short repro for each (endpoint, input, expected vs. actual).
+
+**Created NOTES.md for defects
+
 - **Load results** — a couple of sentences reading your k6 run.
-- **What you'd do next** with more time.
+
+**What you'd do next** with more time.
+
+**Testing & Coverage**
+- I'll expand edge case coverage for the list endpoint (empty results, huge page sizes, timezone weirdness)
+- Test multiple operations running at the same time to catch race conditions
+
+**Reporting & Visibility**
+- I can build a simple HTML report that shows test trends over time (helps spot which tests keep flaking)
+- Tag tests by priority so you know what matters most
+
+**CI/CD & Automation**
+- I can hook up GitHub Actions to run tests on every PR
+- Block PRs if test coverage drops
+- Run full load tests nightly as a sanity check
+
+**Other Scenarios**
+- I can add security tests for injection attacks, timeouts, weird errors
+- Test timezone handling across different date formats
+
+**Load Test** 
+- I have not added load testing as I do not have enough experience but I would like to add perfomance test in future
+
 
 If you ran out of time on anything, just say so. That's good judgment, not a gap.
 

@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { BASE_URL } from './tests/utils/config';
 
 /**
  * Playwright configuration for the take-home API tests.
@@ -11,9 +12,10 @@ export default defineConfig({
   testDir: './tests',
   testMatch: ['**/*.spec.ts'],
   fullyParallel: true,
+  workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: BASE_URL,
     extraHTTPHeaders: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
@@ -21,7 +23,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run api',
-    url: 'http://localhost:3000/health',
+    url: `${BASE_URL}/health`,
     reuseExistingServer: true,
     timeout: 30_000,
   },

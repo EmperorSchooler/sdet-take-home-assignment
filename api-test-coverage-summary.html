@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Test Summary - Detailed</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      padding: 20px; 
+      background: #f8f9fa;
+      color: #222;
+    }
+    .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+    header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .header-meta { font-size: 14px; opacity: 0.9; }
+    .summary { background: #f3f4f6; padding: 20px 30px; border-bottom: 1px solid #e5e7eb; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-value { font-size: 28px; font-weight: bold; color: #667eea; }
+    .stat-label { font-size: 12px; color: #6b7280; text-transform: uppercase; margin-top: 4px; }
+    .content { padding: 30px; }
+    h2 { color: #1f2937; font-size: 20px; margin-bottom: 20px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+    .test-file { margin-bottom: 32px; }
+    .file-header { display: flex; align-items: center; margin-bottom: 16px; }
+    .file-name { 
+      font-weight: bold; 
+      font-size: 16px; 
+      color: #667eea; 
+      background: #f0f4ff; 
+      padding: 8px 12px; 
+      border-radius: 4px;
+      margin-right: 12px;
+    }
+    .test-count { 
+      font-size: 13px; 
+      color: #6b7280; 
+      background: #f3f4f6; 
+      padding: 4px 8px; 
+      border-radius: 4px;
+    }
+    .test-item { 
+      margin-bottom: 16px; 
+      padding: 12px 16px; 
+      background: #f9fafb; 
+      border-left: 3px solid #667eea;
+      border-radius: 2px;
+    }
+    .test-title { font-weight: 600; color: #1f2937; margin-bottom: 6px; font-size: 14px; }
+    .test-desc { font-size: 13px; color: #6b7280; line-height: 1.5; }
+    .endpoint { 
+      display: inline-block; 
+      background: #fef3c7; 
+      color: #92400e; 
+      padding: 2px 6px; 
+      border-radius: 3px; 
+      font-size: 11px; 
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    footer { background: #f3f4f6; padding: 16px 30px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>API Test Summary - Reminders Service</h1>
+      <div class="header-meta">Comprehensive test coverage for the Reminders REST API</div>
+    </header>
+
+    <div class="summary">
+      <div class="stat">
+        <div class="stat-value">51</div>
+        <div class="stat-label">Total Tests</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Test Files</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>Test Coverage by Endpoint</h2>
+
+      <!-- COMPLETE TESTS -->
+      <div class="test-file">
+        <div class="file-header">
+          <span class="file-name">complete.spec.ts</span>
+          <span class="test-count">7 tests</span>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Marks an Open reminder as Done</div>
+          <div class="test-desc">Validates that a reminder with Open status is successfully transitioned to Done status when the complete endpoint is called.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Returns the same reminder fields except status</div>
+          <div class="test-desc">Ensures the API response contains all original reminder fields (id, patientName, title, notes, dueDate, createdAt) with only the status changed to Done.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Persists the updated status after completion</div>
+          <div class="test-desc">Verifies that the status change is persisted in the database by fetching the reminder again and confirming it still shows Done status.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Can complete a reminder that is already Done</div>
+          <div class="test-desc">Tests that completing an already-completed reminder doesn't cause errors and returns a valid response.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Is idempotent when completing a reminder twice</div>
+          <div class="test-desc">Validates idempotency by completing the same reminder twice and confirming both operations succeed without side effects.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Keeps concurrent completes consistent</div>
+          <div class="test-desc">Tests race conditions by submitting two complete requests simultaneously for the same reminder and verifying both return success with Done status.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders/{id}/complete</div>
+          <div class="test-title">Returns 404 for a non-existing id</div>
+          <div class="test-desc">Ensures the API returns a 404 Not Found error when attempting to complete a reminder with an invalid or non-existent id.</div>
+        </div>
+      </div>
+
+      <!-- CREATE TESTS -->
+      <div class="test-file">
+        <div class="file-header">
+          <span class="file-name">create.spec.ts</span>
+          <span class="test-count">19 tests</span>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Creates a reminder with required fields</div>
+          <div class="test-desc">Validates that a reminder can be successfully created with the minimum required fields: patientName, title, and dueDate.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Creates a reminder with notes and explicit Done status</div>
+          <div class="test-desc">Tests creating a reminder with all optional fields including notes and explicitly setting status to Done.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Defaults status to Open when omitted</div>
+          <div class="test-desc">Verifies that when status is not provided in the request, the API automatically defaults it to Open.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with missing patientName</div>
+          <div class="test-desc">Validates that the API returns a 400 Bad Request error when patientName is missing from the payload.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects empty patientName</div>
+          <div class="test-desc">Ensures the API rejects reminders with an empty string value for patientName with a 400 error.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects patientName that is only spaces</div>
+          <div class="test-desc">Tests validation of whitespace-only patientName values, ensuring they are rejected as invalid.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with missing title</div>
+          <div class="test-desc">Validates that title is a required field and the API returns 400 when it's missing.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with missing dueDate</div>
+          <div class="test-desc">Verifies that dueDate is a required field and the API returns 400 when it's not provided.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with empty title</div>
+          <div class="test-desc">Tests that empty string titles are rejected with a 400 error.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with whitespace-only title</div>
+          <div class="test-desc">Validates that titles containing only spaces are rejected.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with an invalid dueDate</div>
+          <div class="test-desc">Tests that malformed date strings are rejected with a 400 error.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects a request with invalid status</div>
+          <div class="test-desc">Validates that only valid status values (Open/Done) are accepted and other values result in 400 errors.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Accepts an empty notes field</div>
+          <div class="test-desc">Confirms that notes is an optional field and can be provided as an empty string without causing errors.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Generates unique ids and createdAt for new reminders</div>
+          <div class="test-desc">Ensures each newly created reminder gets a unique ID and a valid timestamp for createdAt.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Ignores extra unknown fields in payload</div>
+          <div class="test-desc">Tests that the API gracefully handles extra fields in the request that aren't part of the schema.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Accepts dueDate with timezone offsets</div>
+          <div class="test-desc">Validates that dueDate accepts ISO 8601 formatted dates with timezone information.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Rejects non-string status types</div>
+          <div class="test-desc">Tests type validation by rejecting status values that are not strings (e.g., numbers).</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Shows a newly created reminder in the list</div>
+          <div class="test-desc">Validates that created reminders immediately appear in the list endpoint with correct data.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">POST /reminders</div>
+          <div class="test-title">Creates separate reminders for duplicate payloads</div>
+          <div class="test-desc">Ensures that submitting identical payloads multiple times creates separate reminders with unique IDs.</div>
+        </div>
+      </div>
+
+      <!-- GET TESTS -->
+      <div class="test-file">
+        <div class="file-header">
+          <span class="file-name">get.spec.ts</span>
+          <span class="test-count">7 tests</span>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns a created reminder by id</div>
+          <div class="test-desc">Validates basic retrieval functionality - fetching a reminder by its ID returns the correct data.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns all reminder fields including notes</div>
+          <div class="test-desc">Ensures all reminder fields are returned in the response including optional fields like notes.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns 404 for a non-existing id</div>
+          <div class="test-desc">Tests error handling by confirming 404 is returned for invalid reminder IDs.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns 404 for a random uuid id</div>
+          <div class="test-desc">Validates that valid UUID format but non-existent reminder IDs still return 404.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns 404 for an extremely long id</div>
+          <div class="test-desc">Tests edge case with very long ID strings to ensure they're handled safely and return 404.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Returns 404 for id with special characters</div>
+          <div class="test-desc">Tests that IDs containing special characters are safely handled without SQL injection or path traversal vulnerabilities.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders/{id}</div>
+          <div class="test-title">Rejects ids that look like SQL injection payloads</div>
+          <div class="test-desc">Security test validating that SQL injection attempts in the ID parameter are safely handled.</div>
+        </div>
+      </div>
+
+      <!-- HEALTH TESTS -->
+      <div class="test-file">
+        <div class="file-header">
+          <span class="file-name">health.spec.ts</span>
+          <span class="test-count">1 test</span>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /health</div>
+          <div class="test-title">GET /health returns 200 and ok status</div>
+          <div class="test-desc">Validates the health check endpoint returns HTTP 200 with a JSON response containing status: 'ok'.</div>
+        </div>
+      </div>
+
+      <!-- LIST TESTS -->
+      <div class="test-file">
+        <div class="file-header">
+          <span class="file-name">list.spec.ts</span>
+          <span class="test-count">17 tests</span>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns default pagination values and valid schema</div>
+          <div class="test-desc">Validates that the list endpoint returns paginated results with default page=1 and pageSize=10 when no parameters are provided.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns the requested pageSize and schema matches</div>
+          <div class="test-desc">Tests that the pageSize parameter is respected and the response contains the requested number of items.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns an empty item list for a page beyond available pages</div>
+          <div class="test-desc">Validates graceful handling of pagination requests for pages that don't exist, returning empty items array.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Filters reminders by Open status</div>
+          <div class="test-desc">Tests status filtering to ensure only reminders with Open status are returned when filtered.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Filters reminders by Done status</div>
+          <div class="test-desc">Tests status filtering for Done reminders to ensure only completed reminders are returned.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Sorts by createdAt ascending</div>
+          <div class="test-desc">Validates that results can be sorted by creation time in ascending order (oldest first).</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Sorts by createdAt descending</div>
+          <div class="test-desc">Tests sorting by creation time in descending order (newest first).</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Sorts by dueDate ascending</div>
+          <div class="test-desc">Validates sorting by due date in ascending order (earliest due date first).</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Sorts by dueDate descending</div>
+          <div class="test-desc">Tests sorting by due date in descending order (latest due date first).</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Supports combined status filtering and dueDate sorting</div>
+          <div class="test-desc">Tests that multiple query parameters work together - filtering by status while sorting by dueDate.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns different items for page 2 than page 1</div>
+          <div class="test-desc">Validates pagination works correctly by confirming page 2 contains different items than page 1.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Accepts page and pageSize as strings</div>
+          <div class="test-desc">Tests type coercion - confirms the API accepts numeric parameters as strings and handles them correctly.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Rejects non-integer page and pageSize values</div>
+          <div class="test-desc">Validates that decimal values for page and pageSize are rejected with a 400 error.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Handles very large pageSize gracefully</div>
+          <div class="test-desc">Tests edge case by requesting a very large pageSize (1000) and confirming the API responds with 200.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns no items for an unknown status filter</div>
+          <div class="test-desc">Validates that filtering by invalid status values returns an empty list rather than an error.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Returns a consistent total across pages</div>
+          <div class="test-desc">Tests that the total count remains consistent across multiple pagination requests.</div>
+        </div>
+
+        <div class="test-item">
+          <div class="endpoint">GET /reminders</div>
+          <div class="test-title">Reports total as a full matching count across all pages</div>
+          <div class="test-desc">Validates that the total field represents the complete count of matching records, not just current page count.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Generated on July 20, 2026 | Reminders API Test Suite
+    </footer>
+  </div>
+</body>
+</html>
